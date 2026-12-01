@@ -43,6 +43,13 @@
         <button onclick="openFullscreen('pong')">Go Fullscreen</button>
 
     </ul>
+      <script>
+    function openFullscreen(id) {
+      const iframe = document.getElementById(id);
+      if (iframe.requestFullscreen) iframe.requestFullscreen();
+      else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
+    }
+  </script>
 </body>
 
 </html>
