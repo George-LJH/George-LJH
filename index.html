@@ -1,48 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+      height: 100%;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    main { flex: 1; }
+  </style>
   <title>Personal Website</title>
 </head>
 
 <body>
   <div id="nav-placeholder"></div>
-
   <script>
     fetch('nav.html')
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById('nav-placeholder').innerHTML = data;
-      });
+      .then(r => r.text())
+      .then(d => document.getElementById('nav-placeholder').innerHTML = d);
   </script>
-  <p>Hello, World!</p>
-  <p>This is my personal website</p>
 
-</body>
-<script>
-  function openFullscreen(id) {
-    const iframe = document.getElementById(id);
+  <main>
+    <p>Hello, World!</p>
+    <p>This is my personal website</p>
+  </main>
 
-    if (iframe.requestFullscreen) {
-      iframe.requestFullscreen();
-    } else if (iframe.webkitRequestFullscreen) {
-      iframe.webkitRequestFullscreen();
-    }
-  }
-</script>
-<div id="footer-placeholder"></div>
-
+  <footer>
+    <div id="footer-placeholder"></div>
+  </footer>
   <script>
     fetch('footer.html')
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById('footer-placeholder').innerHTML = data;
-      });
+      .then(r => r.text())
+      .then(d => document.getElementById('footer-placeholder').innerHTML = d);
+  </script>
+
+  <script>
+    function openFullscreen(id) {
+      const iframe = document.getElementById(id);
+      if (iframe.requestFullscreen) iframe.requestFullscreen();
+      else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
+    }
   </script>
 </body>
-
 </html>
