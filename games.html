@@ -9,18 +9,15 @@
 </head>
 
 <body>
-    <nav>
-        <ul>
-            <li><strong>s125371's website</strong></li>
-        </ul>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="games.html">Games</a></li>
-            <li><a href="Soon.html">Coming Soon!</a></li>
-            <li><a href="Soon.html">Coming Soon</a></li>
-        </ul>
+  <div id="nav-placeholder"></div>
 
-    </nav>
+  <script>
+    fetch('/nav.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+      });
+  </script>
     <ul>
         <li><a href="https://github.com/George-LJH/PygameIntroductionWithPyScript">Blnk(Github Repo)</a></li>
 
