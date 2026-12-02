@@ -33,46 +33,40 @@
             .then(r => r.text())
             .then(d => document.getElementById('nav-placeholder').innerHTML = d);
     </script>
-    <div id="nav-placeholder"></div>
-
-    <script>
-        fetch('/nav.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('nav-placeholder').innerHTML = data;
-            });
-    </script>
     <main>
-    <ul>
-        <li><a href="https://github.com/George-LJH/PygameIntroductionWithPyScript">Blnk(Github Repo)</a></li>
-       <details role="button">
-           <summary>Click to play game here</summary>
-        <iframe id="blnk" src="https://blnk.s125371.xyz.ci" width="600" height="400" allow="fullscreen"
-            allowfullscreen></iframe>
-        <br>
-        <button onclick="openFullscreen('blnk')">Go Fullscreen</button>
-        </details>
+        <ul>
+            <li><a href="https://github.com/George-LJH/PygameIntroductionWithPyScript">Blnk(Github Repo)</a>
+                <details role="button">
+                    <summary>Click to play game here</summary>
+                    <iframe id="blnk" loading="lazy" data-src="https://blnk.s125371.xyz.ci" width="600" height="400"
+                        allow="fullscreen" allowfullscreen></iframe>
+                    <br>
+                    <button onclick="openFullscreen('blnk')">Go Fullscreen</button>
+                </details>
+            </li>
 
 
-        <li><a href="https://github.com/George-LJH/TerraWeek2">Space Invaders(Github Repo)</a></li>
-        <details role="button">
-            <summary>Click to play game here</summary>
-        <iframe id="spaceInvaders" src="https://spaceInvaders.s125371.xyz.ci" width="600" height="400"
-            allow="fullscreen" allowfullscreen></iframe>
-        <br>
-        <button onclick="openFullscreen('spaceInvaders')">Go Fullscreen</button>
-        </details>
+            <li><a href="https://github.com/George-LJH/TerraWeek2">Space Invaders(Github Repo)</a>
+                <details role="button">
+                    <summary>Click to play game here</summary>
+                    <iframe id="spaceInvaders" loading="lazy" data-src="https://spaceInvaders.s125371.xyz.ci"
+                        width="600" height="400" allow="fullscreen" allow="fullscreen" allowfullscreen></iframe>
+                    <br>
+                    <button onclick="openFullscreen('spaceInvaders')">Go Fullscreen</button>
+                </details>
+            </li>
 
-        <li><a href="https://github.com/George-LJH/TerraWeek2">Pong(Github Repo)</a></li>
-        <details role="button">
-            <summary>Click to play game here</summary>
-        <iframe id="pong" src="https://pong.s125371.xyz.ci" width="600" height="400" allow="fullscreen"
-            allowfullscreen></iframe>
-        <br>
-        <button onclick="openFullscreen('pong')">Go Fullscreen</button>
-        </details>
+            <li><a href="https://github.com/George-LJH/TerraWeek2">Pong(Github Repo)</a>
+                <details role="button">
+                    <summary>Click to play game here</summary>
+                    <iframe id="pong" loading="lazy" data-src="https://pong.s125371.xyz.ci" width="600" height="400"
+                        allow="fullscreen" allowfullscreen></iframe>
+                    <br>
+                    <button onclick="openFullscreen('pong')">Go Fullscreen</button>
+                </details>
+            </li>
 
-    </ul>
+        </ul>
     </main>
     <script>
         function openFullscreen(id) {
@@ -80,6 +74,19 @@
             if (iframe.requestFullscreen) iframe.requestFullscreen();
             else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
         }
+    </script>
+    <script>
+        document.querySelectorAll('details').forEach((details) => {
+            details.addEventListener('toggle', () => {
+                if (!details.open) return;
+
+                const iframe = details.querySelector('iframe[data-src]');
+                if (!iframe || iframe.dataset.loaded) return;
+
+                iframe.src = iframe.dataset.src;
+                iframe.dataset.loaded = 'true';
+            });
+        });
     </script>
     <footer>
         <div id="footer-placeholder"></div>
