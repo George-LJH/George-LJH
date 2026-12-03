@@ -33,7 +33,7 @@
             <input type="text" id="settings" name="settings" placeholder="Enter url" />
             <button onclick="getData()">Submit</button>
         </fieldset>
-        <details class="dropdown">
+        <details role="button" style="width: fit-content; text-align: left;" dir="ltr">
             <summary>
                 Open Instructions
             </summary>
@@ -64,7 +64,7 @@
                     </ol>
                     <h2>Size</h2>
                     <h3>Description:</h3>
-                    <p>The size of the puzzle
+                    <p>The size of the puzzle</p>
                     <h3>Parameters</h3>
                     <h4>Isometric/Unfolded</h4>
                     <p>Cube or Cuboid dimentions in the format <code>{length}x{width}x{height}</code></p>
@@ -82,9 +82,21 @@
                     <p>If more than one color is specified, like <code>RGBY</code>, then the face will be filled sequentially from left to right, top to bottom. If the are fewer elements than pieces on that side, all remaining elements will be filled with the default color</p>
                     <p>If no colors are defined, like in <code>--</code>, then all elements on that side will be the default color</p>
                     <ul>
-                        <li>black:       Default base color</li>
-                        <li>Gray:        Default sides color</li>
-                        <li>Transparent: Default sides color(In Flat view only)</li>
+                        <li>Black: Default base color</li>
+                        <li>Gray: Default sides color</li>
+                        <li>Transparent:Default sides color(In Flat view only)</li>
+                    </ul>
+                    <h4>Color Mapping</h4>
+                    <ul>
+                        <li><code>R</code> ┃ Red</li>
+                        <li><code>G</code> ┃ Green</li>
+                        <li><code>B</code> ┃ Blue</li>
+                        <li><code>Y</code> ┃ Yellow</li>
+                        <li><code>W</code> ┃ White</li>
+                        <li><code>O</code> ┃ Orange</li>
+                        <li><code>X</code> ┃ Gray</li>
+                        <li><code>T</code> ┃ Transparent</li>
+                        <li><code>K</code> ┃ Black</li>
                     </ul>
 
 
