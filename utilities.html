@@ -41,12 +41,12 @@
   </footer>
 
   <script>
-    fetch('nav.html')
+    fetch('/nav.html')
       .then(r => r.text())
       .then(d => document.getElementById('nav-placeholder').innerHTML = d)
       .catch(err => console.error('Failed to load nav:', err));
 
-    fetch('footer.html')
+    fetch('/footer.html')
       .then(r => r.text())
       .then(d => document.getElementById('footer-placeholder').innerHTML = d)
       .catch(err => console.error('Failed to load footer:', err));

@@ -12,7 +12,7 @@
 <body>
     <div id="nav-placeholder"></div>
     <script>
-        fetch('nav.html')
+        fetch('/nav.html')
             .then(r => r.text())
             .then(d => document.getElementById('nav-placeholder').innerHTML = d);
     </script>
@@ -36,7 +36,7 @@
         <div id="footer-placeholder"></div>
     </footer>
     <script>
-        fetch('footer.html')
+        fetch('/footer.html')
             .then(r => r.text())
             .then(d => document.getElementById('footer-placeholder').innerHTML = d);
     </script>
