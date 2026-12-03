@@ -1,0 +1,43 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    min-width: 0;
+}
+
+img,
+svg,
+video,
+iframe,
+canvas {
+    max-width: 100%;
+}
+
+main,
+nav,
+footer,
+#nav-placeholder,
+#footer-placeholder {
+    min-width: 0;
+}
+
+nav ul {
+    flex-wrap: wrap;
+}
+
+p,
+li,
+a,
+summary,
+code {
+    overflow-wrap: anywhere;
+}
