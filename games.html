@@ -35,59 +35,36 @@
     </script>
     <main>
         <ul>
-            <li><a href="https://github.com/George-LJH/PygameIntroductionWithPyScript">Blnk(Github Repo)</a>
+            <li><a target="_blank" href="https://github.com/George-LJH/PygameIntroductionWithPyScript">Blnk(Github Repo)</a> <a target="_blank" href="games/blnk.html">Play Game</a>
                 <details role="button" style="width: fit-content;" name = "games">
-                    <summary>Click to play game here</summary>
-                    <iframe id="blnk" loading="lazy" data-src="https://blnk.s125371.xyz.ci" width="600" height="400"
-                        allow="fullscreen" allowfullscreen></iframe>
+                    <summary>Click to view game images & info</summary>
+                    <img src="files/blnk/titleScreen.png" alt="Blnk Title Screen" width="600" height="400">
+                    <img src="files/blnk/gamePlay.png" alt="Blnk Gameplay" width="600" height="400">
                     <br>
-                    <button onclick="openFullscreen('blnk')">Go Fullscreen</button>
                 </details>
             </li>
 
 
-            <li><a href="https://github.com/George-LJH/TerraWeek2">Space Invaders(Github Repo)</a>
+            <li><a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Space Invaders(Github Repo)</a> <a target="_blank" href="games/spaceInvaders.html">Play Game</a>
                 <details role="button" style="width: fit-content;" name = "games">
-                    <summary>Click to play game here</summary>
-                    <iframe id="spaceInvaders" loading="lazy" data-src="https://spaceInvaders.s125371.xyz.ci"
-                        width="600" height="400" allow="fullscreen" allow="fullscreen" allowfullscreen></iframe>
+                    <summary>Click to view game images & info</summary>
+                    <img src="files/spaceInvaders/titleScreen.png" alt="Space Invaders Title Screen" width="600" height="400">
+                    <img src="files/spaceInvaders/gamePlay.png" alt="Space Invaders Gameplay" width="600" height="400">
                     <br>
-                    <button onclick="openFullscreen('spaceInvaders')">Go Fullscreen</button>
                 </details>
             </li>
 
-            <li><a href="https://github.com/George-LJH/TerraWeek2">Pong(Github Repo)</a>
+            <li><a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Pong(Github Repo)</a> <a target="_blank" href="games/pong.html">Play Game</a>
                 <details role="button" style="width: fit-content;" name = "games">
-                    <summary>Click to play game here</summary>
-                    <iframe id="pong" loading="lazy" data-src="https://pong.s125371.xyz.ci" width="600" height="400"
-                        allow="fullscreen" allowfullscreen></iframe>
+                    <summary>Click to view game images & info</summary>
+                    <img src="files/pong/titleScreen.png" alt="Pong Title Screen" width="600" height="400">
+                    <img src="files/pong/gamePlay.png" alt="Pong Gameplay" width="600" height="400">
                     <br>
-                    <button onclick="openFullscreen('pong')">Go Fullscreen</button>
                 </details>
             </li>
 
         </ul>
     </main>
-    <script>
-        function openFullscreen(id) {
-            const iframe = document.getElementById(id);
-            if (iframe.requestFullscreen) iframe.requestFullscreen();
-            else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
-        }
-    </script>
-    <script>
-        document.querySelectorAll('details').forEach((details) => {
-            details.addEventListener('toggle', () => {
-                if (!details.open) return;
-
-                const iframe = details.querySelector('iframe[data-src]');
-                if (!iframe || iframe.dataset.loaded) return;
-
-                iframe.src = iframe.dataset.src;
-                iframe.dataset.loaded = 'true';
-            });
-        });
-    </script>
     <footer>
         <div id="footer-placeholder"></div>
     </footer>
