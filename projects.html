@@ -7,6 +7,21 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
     <title>Other Projects</title>
+    <style>
+        nav details.dropdown>summary {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        details summary {
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
@@ -21,14 +36,18 @@
         <h1>Other Projects</h1>
         <p>Here you can find my other projects.</p>
         <ul>
-            <li><a href="https://github.com/George-LJH/Terra-Week4-Rubiks-2x2/">Rubiks Cube 2x2</a><p>Rubiks Cube 2x2 in terminal.</p></li>
-            <li><a href="https://github.com/George-LJH/tetris">Tetris</a><p>Tetris in terminal.</p>
-            <details role="button" style="width: fit-content;">
-                <summary>Click to show image</summary>
-                <img src="https://raw.githubusercontent.com/George-LJH/tetris/refs/heads/master/img2.png" alt="Tetris" width="500" height="300">
-            </details>
+            <li><a href="https://github.com/George-LJH/Terra-Week4-Rubiks-2x2/">Rubiks Cube 2x2</a>
+                <p>Rubiks Cube 2x2 in terminal.</p>
             </li>
-            
+            <li><a href="https://github.com/George-LJH/tetris">Tetris</a>
+                <p>Tetris in terminal.</p>
+                <details style="width: fit-content;">
+                    <summary>Click to show image</summary>
+                    <img src="https://raw.githubusercontent.com/George-LJH/tetris/refs/heads/master/img2.png"
+                        alt="Tetris" width="500" height="300">
+                </details>
+            </li>
+
         </ul>
     </main>
 

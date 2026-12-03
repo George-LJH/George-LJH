@@ -7,6 +7,21 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
     <title>My Games</title>
+    <style>
+        nav details.dropdown>summary {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        details summary {
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
@@ -18,8 +33,9 @@
     </script>
     <main class="container">
         <ul>
-            <li><a target="_blank" href="https://github.com/George-LJH/PygameIntroductionWithPyScript">Blnk(Github Repo)</a> <a target="_blank" href="games/blnk.html">Play Game</a>
-                <details role="button" style="width: fit-content;" name = "games">
+            <li><a target="_blank" href="https://github.com/George-LJH/PygameIntroductionWithPyScript">Blnk(Github
+                    Repo)</a> <a target="_blank" href="games/blnk.html">Play Game</a>
+                <details style="width: fit-content;" name="games">
                     <summary>Click to view game images & info</summary>
                     <img src="files/blnk/titleScreen.png" alt="Blnk Title Screen" width="600" height="400">
                     <img src="files/blnk/gamePlay.png" alt="Blnk Gameplay" width="600" height="400">
@@ -28,17 +44,20 @@
             </li>
 
 
-            <li><a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Space Invaders(Github Repo)</a> <a target="_blank" href="games/spaceInvaders.html">Play Game</a>
-                <details role="button" style="width: fit-content;" name = "games">
+            <li><a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Space Invaders(Github Repo)</a> <a
+                    target="_blank" href="games/spaceInvaders.html">Play Game</a>
+                <details style="width: fit-content;" name="games">
                     <summary>Click to view game images & info</summary>
-                    <img src="files/spaceInvaders/titleScreen.png" alt="Space Invaders Title Screen" width="600" height="400">
+                    <img src="files/spaceInvaders/titleScreen.png" alt="Space Invaders Title Screen" width="600"
+                        height="400">
                     <img src="files/spaceInvaders/gamePlay.png" alt="Space Invaders Gameplay" width="600" height="400">
                     <br>
                 </details>
             </li>
 
-            <li><a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Pong(Github Repo)</a> <a target="_blank" href="games/pong.html">Play Game</a>
-                <details role="button" style="width: fit-content;" name = "games">
+            <li><a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Pong(Github Repo)</a> <a
+                    target="_blank" href="games/pong.html">Play Game</a>
+                <details style="width: fit-content;" name="games">
                     <summary>Click to view game images & info</summary>
                     <img src="files/pong/titleScreen.png" alt="Pong Title Screen" width="600" height="400">
                     <img src="files/pong/gamePlay.png" alt="Pong Gameplay" width="600" height="400">

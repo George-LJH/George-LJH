@@ -1,12 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
   <title>Other Utilities</title>
+  <style>
+    nav details.dropdown>summary {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+
+    details summary {
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      cursor: pointer;
+    }
+  </style>
 </head>
+
 <body>
   <div id="nav-placeholder"></div>
 
@@ -16,21 +33,28 @@
     <ul>
       <li>
         <a href="https://rubik-render.s125371.xyz.ci/">Rubik Render</a>
-        <p>An instance of <a href="https://github.com/Dunamis4tw/rubik-render">rubik-render</a> by Dunamis4tw, this is an alternative you can use. It is exactly the same as Dunamis4tw's rubik-render.</p>
-        <p>Usage example: <a href="https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W">Click here to try it</a></p>
-        <details role="button" style="width: fit-content;">
+        <p>An instance of <a href="https://github.com/Dunamis4tw/rubik-render">rubik-render</a> by Dunamis4tw, this is
+          an alternative you can use. It is exactly the same as Dunamis4tw's rubik-render.</p>
+        <p>Usage example: <a href="https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W">Click here to try
+            it</a></p>
+        <details style="width: fit-content;">
           <summary>Click to show image</summary>
-          <img src="https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W" alt="SVG of Image" width="500" height="300">
+          <img src="https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W" alt="SVG of Image" width="500"
+            height="300">
           <a href="utilities/rubik-render.html">View More!</a>
         </details>
       </li>
       <li>
         <a href="https://svg-to-png.s125371.xyz.ci/">SVG to PNG</a>
         <p>Converts SVG files to PNG images.</p>
-        <p>Usage example: <a href="https://svg-to-png.s125371.xyz.ci/convert?url=https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W">Click here to try it</a></p>
-        <details role="button" style="width: fit-content;">
+        <p>Usage example: <a
+            href="https://svg-to-png.s125371.xyz.ci/convert?url=https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W">Click
+            here to try it</a></p>
+        <details style="width: fit-content;">
           <summary>Click to show image</summary>
-          <img src="https://svg-to-png.s125371.xyz.ci/convert?url=https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W" alt="PNG of Image" width="500" height="300">
+          <img
+            src="https://svg-to-png.s125371.xyz.ci/convert?url=https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W"
+            alt="PNG of Image" width="500" height="300">
         </details>
       </li>
     </ul>
@@ -52,4 +76,5 @@
       .catch(err => console.error('Failed to load footer:', err));
   </script>
 </body>
+
 </html>

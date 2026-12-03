@@ -15,6 +15,20 @@
             padding-right: 2ch;
             max-width: 100%;
         }
+
+        nav details.dropdown>summary {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        details summary {
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -33,7 +47,7 @@
             <input type="text" id="settings" name="settings" placeholder="Enter url" />
             <button onclick="getData()">Submit</button>
         </fieldset>
-        <details role="button" style="width: fit-content; text-align: left;" dir="ltr">
+        <details style="width: fit-content; text-align: left;" dir="ltr">
             <summary>
                 Open Instructions
             </summary>
@@ -69,18 +83,23 @@
                     <h4>Isometric/Unfolded</h4>
                     <p>Cube or Cuboid dimentions in the format <code>{length}x{width}x{height}</code></p>
                     <h4>Flat</h4>
-                    <p>Cube or Cuboid dimentions in the format <code>{length}x{width}</code>, as we only have the top face and adjacent sides of the cube</p>
+                    <p>Cube or Cuboid dimentions in the format <code>{length}x{width}</code>, as we only have the top
+                        face and adjacent sides of the cube</p>
                     <h2>Colors</h2>
                     <p><em><strong>Notes: </strong>base is the color between the pieces</em></p>
                     <p>For Isometric, provide in the order <code>{left}-{up}-{right}-{base}</code></p>
                     <p>For Flat, provide in the order <code>{front}-{left}-{up}-{right}-{down}-{base}</code></p>
-                    <p>For Unfolded, provide in the order <code>{front}-{left}-{up}-{right}-{down}-{back}-{base}</code></p>
+                    <p>For Unfolded, provide in the order <code>{front}-{left}-{up}-{right}-{down}-{back}-{base}</code>
+                    </p>
                     <h4>Color Notation</h4>
                     <p>Each color corresponds to a color</p>
                     <p>A hyphen is used to seperate different faces. ex: <code>{leftside}-{rightside}</code></p>
                     <p>If a single letter is specified, then the whole face will be that color</p>
-                    <p>If more than one color is specified, like <code>RGBY</code>, then the face will be filled sequentially from left to right, top to bottom. If the are fewer elements than pieces on that side, all remaining elements will be filled with the default color</p>
-                    <p>If no colors are defined, like in <code>--</code>, then all elements on that side will be the default color</p>
+                    <p>If more than one color is specified, like <code>RGBY</code>, then the face will be filled
+                        sequentially from left to right, top to bottom. If the are fewer elements than pieces on that
+                        side, all remaining elements will be filled with the default color</p>
+                    <p>If no colors are defined, like in <code>--</code>, then all elements on that side will be the
+                        default color</p>
                     <ul>
                         <li>Black: Default base color</li>
                         <li>Gray: Default sides color</li>
@@ -98,9 +117,6 @@
                         <li><code>T</code> ┃ Transparent</li>
                         <li><code>K</code> ┃ Black</li>
                     </ul>
-
-
-
                 </li>
             </ul>
         </details>
