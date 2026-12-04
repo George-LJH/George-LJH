@@ -1,141 +1,124 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link
-			rel="stylesheet"
-			href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-		/>
-		<script>
-			window.siteBase =
-				location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
 
-			const css = document.createElement("link");
-			css.rel = "stylesheet";
-			css.href = `${window.siteBase}site.css`;
-			document.head.append(css);
-		</script>
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+	<script>
+		window.siteBase =
+			location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
 
-		<title>My Games</title>
-		<style>
-			details summary {
-				-webkit-user-select: none;
-				-ms-user-select: none;
-				user-select: none;
-				cursor: pointer;
+		const css = document.createElement("link");
+		css.rel = "stylesheet";
+		css.href = `${window.siteBase}site.css`;
+		document.head.append(css);
+		const html = document.documentElement;
+		const savedTheme = localStorage.getItem("pico-theme") || "auto";
+
+		const applyTheme = (theme) => {
+			if (theme === "auto") {
+				const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+				html.setAttribute("data-theme", systemDark ? "dark" : "light");
+			} else {
+				html.setAttribute("data-theme", theme);
 			}
-		</style>
-	</head>
+		};
 
-	<body>
-		<div id="nav-placeholder"></div>
+		applyTheme(savedTheme);
+	</script>
 
-		<main class="container">
-			<ul>
-				<li>
-					<a
-						target="_blank"
-						href="https://github.com/George-LJH/PygameIntroductionWithPyScript"
-						>Blnk(Github Repo)</a
-					>
-					<a target="_blank" href="games/blnk.html">Play Game</a>
-					<details style="width: fit-content" name="games">
-						<summary>Click to view game images & info</summary>
-						<img
-							src="files/blnk/titleScreen.png"
-							alt="Blnk Title Screen"
-							width="600"
-							height="400"
-						/>
-						<img
-							src="files/blnk/gamePlay.png"
-							alt="Blnk Gameplay"
-							width="600"
-							height="400"
-						/>
-						<br />
-					</details>
-				</li>
+	<title>My Games</title>
+	<style>
+		details summary {
+			-webkit-user-select: none;
+			-ms-user-select: none;
+			user-select: none;
+			cursor: pointer;
+		}
+	</style>
+</head>
 
-				<li>
-					<a target="_blank" href="https://github.com/George-LJH/TerraWeek2"
-						>Space Invaders(Github Repo)</a
-					>
-					<a target="_blank" href="games/space-invaders.html">Play Game</a>
-					<details style="width: fit-content" name="games">
-						<summary>Click to view game images & info</summary>
-						<img
-							src="files/spaceInvaders/titleScreen.png"
-							alt="Space Invaders Title Screen"
-							width="600"
-							height="400"
-						/>
-						<img
-							src="files/spaceInvaders/gamePlay.png"
-							alt="Space Invaders Gameplay"
-							width="600"
-							height="400"
-						/>
-						<br />
-					</details>
-				</li>
+<body>
+	<div id="nav-placeholder"></div>
 
-				<li>
-					<a target="_blank" href="https://github.com/George-LJH/TerraWeek2"
-						>Pong(Github Repo)</a
-					>
-					<a target="_blank" href="games/pong.html">Play Game</a>
-					<details style="width: fit-content" name="games">
-						<summary>Click to view game images & info</summary>
-						<img
-							src="files/pong/titleScreen.png"
-							alt="Pong Title Screen"
-							width="600"
-							height="400"
-						/>
-						<img
-							src="files/pong/gamePlay.png"
-							alt="Pong Gameplay"
-							width="600"
-							height="400"
-						/>
-						<br />
-					</details>
-				</li>
-			</ul>
-		</main>
-		<footer>
-			<div id="footer-placeholder"></div>
-		</footer>
-		<script>
-			const placeholder = document.getElementById("nav-placeholder");
-			const navUrl = `${window.siteBase}nav.html`;
+	<main class="container">
+		<ul>
+			<li>
+				<a target="_blank" href="https://github.com/George-LJH/PygameIntroductionWithPyScript">Blnk(Github
+					Repo)</a>
+				<a target="_blank" href="games/blnk.html">Play Game</a>
+				<details style="width: fit-content" name="games">
+					<summary>Click to view game images & info</summary>
+					<img src="files/blnk/titleScreen.png" alt="Blnk Title Screen" width="600" height="400" />
+					<img src="files/blnk/gamePlay.png" alt="Blnk Gameplay" width="600" height="400" />
+					<br />
+				</details>
+			</li>
 
-			fetch(navUrl)
-				.then((response) => {
-					if (!response.ok) {
-						throw new Error(`${response.status}: ${response.url}`);
-					}
-					return response.text();
-				})
-				.then((html) => {
-					placeholder.innerHTML = html;
+			<li>
+				<a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Space Invaders(Github Repo)</a>
+				<a target="_blank" href="games/space-invaders.html">Play Game</a>
+				<details style="width: fit-content" name="games">
+					<summary>Click to view game images & info</summary>
+					<img src="files/spaceInvaders/titleScreen.png" alt="Space Invaders Title Screen" width="600"
+						height="400" />
+					<img src="files/spaceInvaders/gamePlay.png" alt="Space Invaders Gameplay" width="600"
+						height="400" />
+					<br />
+				</details>
+			</li>
 
-					placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
-						link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
-					});
-				})
-				.catch((error) => {
-					placeholder.textContent = `Navigation failed: ${error.message}`;
+			<li>
+				<a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Pong(Github Repo)</a>
+				<a target="_blank" href="games/pong.html">Play Game</a>
+				<details style="width: fit-content" name="games">
+					<summary>Click to view game images & info</summary>
+					<img src="files/pong/titleScreen.png" alt="Pong Title Screen" width="600" height="400" />
+					<img src="files/pong/gamePlay.png" alt="Pong Gameplay" width="600" height="400" />
+					<br />
+				</details>
+			</li>
+		</ul>
+	</main>
+	<footer>
+		<div id="footer-placeholder"></div>
+	</footer>
+	<script>
+		const placeholder = document.getElementById("nav-placeholder");
+		const navUrl = `${window.siteBase}nav.html`;
+
+		fetch(navUrl)
+			.then((response) => {
+				if (!response.ok) {
+					throw new Error(`${response.status}: ${response.url}`);
+				}
+				return response.text();
+			})
+			.then((html) => {
+				placeholder.innerHTML = html;
+				const select = placeholder.querySelector("#theme-select");
+				select.value = savedTheme;
+				select.addEventListener("change", (event) => {
+					const theme = event.target.value;
+					localStorage.setItem("pico-theme", theme);
+					applyTheme(theme);
 				});
+				placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+					link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
+				});
+			})
+			.catch((error) => {
+				placeholder.textContent = `Navigation failed: ${error.message}`;
+			});
 
-			fetch(`${window.siteBase}footer.html`)
-				.then((response) => response.text())
-				.then((html) => {
-					document.getElementById("footer-placeholder").innerHTML = html;
-				})
-				.catch((error) => console.error("Failed to load footer:", error));
-		</script>
-	</body>
+		fetch(`${window.siteBase}footer.html`)
+			.then((response) => response.text())
+			.then((html) => {
+				document.getElementById("footer-placeholder").innerHTML = html;
+			})
+			.catch((error) => console.error("Failed to load footer:", error));
+	</script>
+</body>
+
 </html>
