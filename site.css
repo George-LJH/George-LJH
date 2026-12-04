@@ -41,3 +41,16 @@ summary,
 code {
 	overflow-wrap: anywhere;
 }
+
+nav > ul:last-child {
+  align-items: center;
+}
+
+nav details.dropdown > summary:not([role]) {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  height: calc(1rem * var(--pico-line-height) + var(--pico-nav-link-spacing-vertical) * 2 - var(--pico-border-width) * 2);
+  box-sizing: border-box;
+  cursor: pointer;
+}
