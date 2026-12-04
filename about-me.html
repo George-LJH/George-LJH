@@ -6,7 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-  <link rel="stylesheet" href="/site.css">
+  <script>
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = `/site.css${location.search}`;
+    document.head.append(css);
+  </script>
 
   <title>About Me</title>
 </head>
@@ -14,19 +19,12 @@
 <body>
   <div id="nav-placeholder"></div>
   <script>
-    fetch('/nav.html')
+    fetch(`/nav.html${location.search}`)
       .then(r => r.text())
       .then(d => document.getElementById('nav-placeholder').innerHTML = d);
   </script>
   <div id="nav-placeholder"></div>
 
-  <script>
-    fetch('/nav.html')
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById('nav-placeholder').innerHTML = data;
-      });
-  </script>
   <main class="container">
   <h1>About Me</h1>
   <p>Hello, my name is George. I am a high school student who is interested in programming and game development. I have

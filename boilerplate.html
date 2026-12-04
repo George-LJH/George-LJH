@@ -30,14 +30,14 @@
 <body>
     <div id="nav-placeholder"></div>
     <script>
-        fetch('/nav.html')
+        fetch(`/nav.html${location.search}`)
             .then(r => r.text())
             .then(d => document.getElementById('nav-placeholder').innerHTML = d);
     </script>
     <div id="nav-placeholder"></div>
 
     <script>
-        fetch('/nav.html')
+        fetch(`/nav.html${location.search}`)
             .then(response => response.text())
             .then(data => {
                 document.getElementById('nav-placeholder').innerHTML = data;
