@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link rel="stylesheet" href="/site.css" />
+
+    <title>Rubik Render</title>
+    <script>
+        window.siteBase =
+            location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
+
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = `${window.siteBase}site.css`;
+        document.head.append(css);
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem("pico-theme") || "auto";
+
+        const applyTheme = (theme) => {
+            if (theme === "auto") {
+                const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                html.setAttribute("data-theme", systemDark ? "dark" : "light");
+            } else {
+                html.setAttribute("data-theme", theme);
+            }
+        };
+
+        applyTheme(savedTheme);
+    </script>
+    <style>
+        nav details.dropdown>summary {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        details summary {
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav-placeholder"></div>
+
+    <main class="container">
+        <h1>SVG to PNG</h1>
+        <fieldset role="group">
+            <input type="text" value="https://svg-to-png.s125371.xyz.ci/convert?" readonly aria-label="Base URL" />
+            <input type="text" id="settings" name="settings" placeholder="Enter url" />
+            <button onclick="getData()">Submit</button>
+        </fieldset>
+        <details style="width: fit-content; text-align: left" dir="ltr">
+            <summary>Open Instructions</summary>
+            <ul dir="ltr">
+                <li>
+                    <p>
+                        Strucure:
+                        <code>{width}&{height}&url={url}</code> <br />
+                    </p>
+                    <h2>Width</h2>
+                    <h3>Description:</h3>
+                    <p>Optional, the width of the output image.</p>
+
+                    <h2>Height</h2>
+                    <h3>Description:</h3>
+                    <p>Optional, the height of the output image.</p>
+
+                    <em><strong>Notes: </strong>
+                        <ul>
+
+                            <li>Both width and height are optional.</li>
+                            <li>Width and height have a maximum value of 4096 pixels.
+                    </em>
+                </li>
+                <li>If the width or height is not specified, the image will be scaled to fit the other dimension. If
+                    both are included, then the image will be stretched to fit both dimensions.</li>
+            </ul>
+            <h2>URL</h2>
+            <h3>Description:</h3>
+            <p>Required, the url of the image to convert</p>
+            </ul>
+        </details>
+        <div id="output"></div>
+    </main>
+    <script>
+        async function getData() {
+            try {
+                const settings = document
+                    .getElementById("settings")
+                    .value.trim()
+                    .replace(/^\/+/, "");
+                const image = new Image();
+                image.alt = "Rubik's Cube render";
+                image.src = `https://svg-to-png.s125371.xyz.ci/convert?${settings}`;
+                image.onerror = () => {
+                    document.getElementById("output").textContent =
+                        "Could not load the render. Check the settings.";
+                };
+                document.getElementById("output").replaceChildren(image);
+            } catch (error) {
+                document.getElementById("output").textContent =
+                    "Error: " + error.message;
+            }
+        }
+    </script>
+    <footer>
+        <div id="footer-placeholder"></div>
+    </footer>
+    <script>
+        const placeholder = document.getElementById("nav-placeholder");
+        const navUrl = `${window.siteBase}nav.html`;
+
+        fetch(navUrl)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`${response.status}: ${response.url}`);
+                }
+                return response.text();
+            })
+            .then((html) => {
+                placeholder.innerHTML = html;
+                const select = placeholder.querySelector("#theme-select");
+                select.value = localStorage.getItem("pico-theme") || "auto";
+                select.addEventListener("change", (event) => {
+                    const theme = event.target.value;
+                    localStorage.setItem("pico-theme", theme);
+                    applyTheme(theme);
+                });
+                placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+                    link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
+                });
+            })
+            .catch((error) => {
+                placeholder.textContent = `Navigation failed: ${error.message}`;
+            });
+
+        fetch(`${window.siteBase}footer.html`)
+            .then((response) => response.text())
+            .then((html) => {
+                document.getElementById("footer-placeholder").innerHTML = html;
+            })
+            .catch((error) => console.error("Failed to load footer:", error));
+    </script>
+</body>
+
+</html>
