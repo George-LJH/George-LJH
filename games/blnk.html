@@ -4,7 +4,33 @@
 		<title>PyScript PyGame-CE Example</title>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1.0" />
-		<link rel="stylesheet" href="/site.css" />
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+		/>
+		<script>
+			window.siteBase =
+				location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
+
+			const html = document.documentElement;
+			const savedTheme = localStorage.getItem("pico-theme") || "auto";
+			const applyTheme = (theme) => {
+				if (theme === "auto") {
+					const systemDark = window.matchMedia(
+						"(prefers-color-scheme: dark)",
+					).matches;
+					html.setAttribute("data-theme", systemDark ? "dark" : "light");
+				} else {
+					html.setAttribute("data-theme", theme);
+				}
+			};
+			applyTheme(savedTheme);
+
+			const css = document.createElement("link");
+			css.rel = "stylesheet";
+			css.href = `${window.siteBase}site.css`;
+			document.head.append(css);
+		</script>
 		<link
 			rel="stylesheet"
 			href="https://pyscript.net/releases/2026.3.1/core.css"
@@ -30,6 +56,12 @@
 				background: #111;
 			}
 
+			#nav-placeholder {
+				position: fixed;
+				inset: 0 0 auto;
+				z-index: 2;
+			}
+
 			#canvas {
 				display: block;
 				max-width: 100vw;
@@ -42,11 +74,44 @@
 	</head>
 
 	<body>
+		<div id="nav-placeholder"></div>
 		<canvas id="canvas"> </canvas>
 		<script
 			type="py-game"
 			src="https://raw.githubusercontent.com/George-LJH/PygameIntroductionWithPyScript/refs/heads/main/main.py"
 			config="https://raw.githubusercontent.com/George-LJH/PygameIntroductionWithPyScript/refs/heads/main/pyscript.toml"
 		></script>
+		<script>
+			const placeholder = document.getElementById("nav-placeholder");
+
+			fetch(`${window.siteBase}nav.html`)
+				.then((response) => {
+					if (!response.ok) {
+						throw new Error(`${response.status}: ${response.url}`);
+					}
+					return response.text();
+				})
+				.then((navHtml) => {
+					placeholder.innerHTML = navHtml;
+
+					const select = placeholder.querySelector("#theme-select");
+					if (!select) {
+						throw new Error("Theme selector was not found in navigation.");
+					}
+					select.value = savedTheme;
+					select.addEventListener("change", (event) => {
+						const theme = event.target.value;
+						localStorage.setItem("pico-theme", theme);
+						applyTheme(theme);
+					});
+
+					placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+						link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
+					});
+				})
+				.catch((error) => {
+					placeholder.textContent = `Navigation failed: ${error.message}`;
+				});
+		</script>
 	</body>
 </html>
