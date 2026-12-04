@@ -1,86 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <script>
+      window.siteBase =
+        location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-  <script>
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = `/site.css${location.search}`;
-    document.head.append(css);
-  </script>
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = `${window.siteBase}site.css`;
+      document.head.append(css);
+    </script>
 
-  <title>Other Utilities</title>
-  <style>
-    nav details.dropdown>summary {
-      display: block;
-      width: 100%;
-      box-sizing: border-box;
-      cursor: pointer;
-    }
+    <title>Other Utilities</title>
+    <style>
+      nav details.dropdown > summary {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        cursor: pointer;
+      }
 
-    details summary {
-      -webkit-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      cursor: pointer;
-    }
-  </style>
-</head>
+      details summary {
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
 
-<body>
-  <div id="nav-placeholder"></div>
+  <body>
+    <div id="nav-placeholder"></div>
 
-  <main class="container">
-    <h1>Other Utilities</h1>
-    <p>Here you can find my other utilities.</p>
-    <ul>
-      <li>
-        <a href="https://rubik-render.s125371.xyz.ci/">Rubik Render</a>
-        <p>An instance of <a href="https://github.com/Dunamis4tw/rubik-render">rubik-render</a> by Dunamis4tw, this is
-          an alternative you can use. It is exactly the same as Dunamis4tw's rubik-render.</p>
-        <p>Usage example: <a href="https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W">Click here to try
-            it</a></p>
-        <details style="width: fit-content;">
-          <summary>Click to show image</summary>
-          <img src="https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W" alt="SVG of Image" width="500"
-            height="300">
-          <a href="utilities/rubik-render.html">View More!</a>
-        </details>
-      </li>
-      <li>
-        <a href="https://svg-to-png.s125371.xyz.ci/">SVG to PNG</a>
-        <p>Converts SVG files to PNG images.</p>
-        <p>Usage example: <a
-            href="https://svg-to-png.s125371.xyz.ci/convert?url=https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W">Click
-            here to try it</a></p>
-        <details style="width: fit-content;">
-          <summary>Click to show image</summary>
-          <img
-            src="https://svg-to-png.s125371.xyz.ci/convert?url=https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W"
-            alt="PNG of Image" width="500" height="300">
-        </details>
-      </li>
-    </ul>
-  </main>
+    <main class="container">
+      <h1>Other Utilities</h1>
+      <p>Here you can find my other utilities.</p>
+      <ul>
+        <li>
+          <a href="https://rubik-render.s125371.xyz.ci/">Rubik Render</a>
+          <p>
+            An instance of
+            <a href="https://github.com/Dunamis4tw/rubik-render"
+              >rubik-render</a
+            >
+            by Dunamis4tw, this is an alternative you can use. It is exactly the
+            same as Dunamis4tw's rubik-render.
+          </p>
+          <p>
+            Usage example:
+            <a
+              href="https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W"
+              >Click here to try it</a
+            >
+          </p>
+          <details style="width: fit-content">
+            <summary>Click to show image</summary>
+            <img
+              src="https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W"
+              alt="SVG of Image"
+              width="500"
+              height="300"
+            />
+            <a href="utilities/rubik-render.html">View More!</a>
+          </details>
+        </li>
+        <li>
+          <a href="https://svg-to-png.s125371.xyz.ci/">SVG to PNG</a>
+          <p>Converts SVG files to PNG images.</p>
+          <p>
+            Usage example:
+            <a
+              href="https://svg-to-png.s125371.xyz.ci/convert?url=https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W"
+              >Click here to try it</a
+            >
+          </p>
+          <details style="width: fit-content">
+            <summary>Click to show image</summary>
+            <img
+              src="https://svg-to-png.s125371.xyz.ci/convert?url=https://rubik-render.s125371.xyz.ci/v1/cube/isometric/2x2x2/R-B-W"
+              alt="PNG of Image"
+              width="500"
+              height="300"
+            />
+          </details>
+        </li>
+      </ul>
+    </main>
 
-  <footer class="container">
-    <div id="footer-placeholder"></div>
-  </footer>
+    <footer class="container">
+      <div id="footer-placeholder"></div>
+    </footer>
 
-  <script>
-    fetch(`/nav.html${location.search}`)
-      .then(r => r.text())
-      .then(d => document.getElementById('nav-placeholder').innerHTML = d)
-      .catch(err => console.error('Failed to load nav:', err));
+    <script>
+      const placeholder = document.getElementById("nav-placeholder");
+      const navUrl = `${window.siteBase}nav.html`;
 
-    fetch('/footer.html')
-      .then(r => r.text())
-      .then(d => document.getElementById('footer-placeholder').innerHTML = d)
-      .catch(err => console.error('Failed to load footer:', err));
-  </script>
-</body>
+      fetch(navUrl)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`${response.status}: ${response.url}`);
+          }
+          return response.text();
+        })
+        .then((html) => {
+          placeholder.innerHTML = html;
 
+          placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+            link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
+          });
+        })
+        .catch((error) => {
+          placeholder.textContent = `Navigation failed: ${error.message}`;
+        });
+
+      fetch(`${window.siteBase}footer.html`)
+        .then((response) => response.text())
+        .then((html) => {
+          document.getElementById("footer-placeholder").innerHTML = html;
+        })
+        .catch((error) => console.error("Failed to load footer:", error));
+    </script>
+  </body>
 </html>

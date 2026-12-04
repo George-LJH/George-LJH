@@ -1,32 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <script>
+      window.siteBase =
+        location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-  <script>
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = `/site.css${location.search}`;
-    document.head.append(css);
-  </script>
-  <title>404 - Page Not Found</title>
-</head>
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = `${window.siteBase}site.css`;
+      document.head.append(css);
+    </script>
+    <title>404 - Page Not Found</title>
+  </head>
 
-<body>
-  <div id="nav-placeholder"></div>
+  <body>
+    <div id="nav-placeholder"></div>
 
-  <script>
-    fetch(`/nav.html${location.search}`)
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById('nav-placeholder').innerHTML = data;
-      });
-  </script>
-  <h1>404 - Page Not Found</h1>
-  <p>The page you are looking for does not exist.</p>
-  <p><a href="/index.html">Go back to the homepage</a></p>
-</body>
+    <h1>404 - Page Not Found</h1>
+    <p>The page you are looking for does not exist.</p>
+    <p><a href="/index.html">Go back to the homepage</a></p>
+    <script>
+      const placeholder = document.getElementById("nav-placeholder");
+      const navUrl = `${window.siteBase}nav.html`;
 
+      fetch(navUrl)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`${response.status}: ${response.url}`);
+          }
+          return response.text();
+        })
+        .then((html) => {
+          placeholder.innerHTML = html;
+
+          placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+            link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
+          });
+        })
+        .catch((error) => {
+          placeholder.textContent = `Navigation failed: ${error.message}`;
+        });
+
+      fetch(`${window.siteBase}footer.html`)
+        .then((response) => response.text())
+        .then((html) => {
+          document.getElementById("footer-placeholder").innerHTML = html;
+        })
+        .catch((error) => console.error("Failed to load footer:", error));
+    </script>
+  </body>
 </html>
