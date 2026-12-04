@@ -1,228 +1,228 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-    />
-    <link rel="stylesheet" href="/site.css" />
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+		/>
+		<link rel="stylesheet" href="/site.css" />
 
-    <title>Rubik Render</title>
-    <script>
-      window.siteBase =
-        location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
+		<title>Rubik Render</title>
+		<script>
+			window.siteBase =
+				location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
 
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = `${window.siteBase}site.css`;
-      document.head.append(css);
-    </script>
-    <style>
-      fieldset[role="group"] input[readonly] {
-        width: auto;
-        flex: 0 0 auto;
-        field-sizing: content;
-        padding-right: 2ch;
-        max-width: 100%;
-      }
+			const css = document.createElement("link");
+			css.rel = "stylesheet";
+			css.href = `${window.siteBase}site.css`;
+			document.head.append(css);
+		</script>
+		<style>
+			fieldset[role="group"] input[readonly] {
+				width: auto;
+				flex: 0 0 auto;
+				field-sizing: content;
+				padding-right: 2ch;
+				max-width: 100%;
+			}
 
-      nav details.dropdown > summary {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-        cursor: pointer;
-      }
+			nav details.dropdown > summary {
+				display: block;
+				width: 100%;
+				box-sizing: border-box;
+				cursor: pointer;
+			}
 
-      details summary {
-        -webkit-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
-        cursor: pointer;
-      }
-    </style>
-  </head>
+			details summary {
+				-webkit-user-select: none;
+				-ms-user-select: none;
+				user-select: none;
+				cursor: pointer;
+			}
+		</style>
+	</head>
 
-  <body>
-    <div id="nav-placeholder"></div>
+	<body>
+		<div id="nav-placeholder"></div>
 
-    <main class="container">
-      <h1>Rubik Render</h1>
-      <fieldset role="group">
-        <input
-          type="text"
-          value="https://s125371.xyz.ci/v1/"
-          readonly
-          aria-label="Base URL"
-        />
-        <input
-          type="text"
-          id="settings"
-          name="settings"
-          placeholder="Enter url"
-        />
-        <button onclick="getData()">Submit</button>
-      </fieldset>
-      <details style="width: fit-content; text-align: left" dir="ltr">
-        <summary>Open Instructions</summary>
-        <ul dir="ltr">
-          <li>
-            <p>
-              Strucure:
-              <code>{puzzle}/{view}/{size}/{colors}</code> <br />
-            </p>
-            <h2>Puzzle</h2>
-            <h3>Description:</h3>
-            <p>Type of the puzzle, cube or skweb</p>
-            <h3>Parameters</h3>
-            <ol>
-              <li>cube</li>
-              <li>skewb</li>
-            </ol>
-            <p>
-              <em
-                ><strong>Notes: </strong>For cube, sizes can range from 1x1x1 to
-                64x64x64, but for skewb, the size is just 1.</em
-              >
-            </p>
-            <h2>View</h2>
-            <h3>Description:</h3>
-            <p>The view of the puzzle, unfolded, isometric, or flat.</p>
-            <h3>Parameters</h3>
-            <ol>
-              <li>unfolded(2D Net View)</li>
-              <li>isometric(3D view)</li>
-              <li>flat(Topdown view)</li>
-            </ol>
-            <h2>Size</h2>
-            <h3>Description:</h3>
-            <p>The size of the puzzle</p>
-            <h3>Parameters</h3>
-            <h4>Isometric/Unfolded</h4>
-            <p>
-              Cube or Cuboid dimentions in the format
-              <code>{length}x{width}x{height}</code>
-            </p>
-            <h4>Flat</h4>
-            <p>
-              Cube or Cuboid dimentions in the format
-              <code>{length}x{width}</code>, as we only have the top face and
-              adjacent sides of the cube
-            </p>
-            <h2>Colors</h2>
-            <p>
-              <em
-                ><strong>Notes: </strong>base is the color between the
-                pieces</em
-              >
-            </p>
-            <p>
-              For Isometric, provide in the order
-              <code>{left}-{up}-{right}-{base}</code>
-            </p>
-            <p>
-              For Flat, provide in the order
-              <code>{front}-{left}-{up}-{right}-{down}-{base}</code>
-            </p>
-            <p>
-              For Unfolded, provide in the order
-              <code>{front}-{left}-{up}-{right}-{down}-{back}-{base}</code>
-            </p>
-            <h4>Color Notation</h4>
-            <p>Each color corresponds to a color</p>
-            <p>
-              A hyphen is used to seperate different faces. ex:
-              <code>{leftside}-{rightside}</code>
-            </p>
-            <p>
-              If a single letter is specified, then the whole face will be that
-              color
-            </p>
-            <p>
-              If more than one color is specified, like <code>RGBY</code>, then
-              the face will be filled sequentially from left to right, top to
-              bottom. If the are fewer elements than pieces on that side, all
-              remaining elements will be filled with the default color
-            </p>
-            <p>
-              If no colors are defined, like in <code>--</code>, then all
-              elements on that side will be the default color
-            </p>
-            <ul>
-              <li>Black: Default base color</li>
-              <li>Gray: Default sides color</li>
-              <li>Transparent:Default sides color(In Flat view only)</li>
-            </ul>
-            <h4>Color Mapping</h4>
-            <ul>
-              <li><code>R</code> ┃ Red</li>
-              <li><code>G</code> ┃ Green</li>
-              <li><code>B</code> ┃ Blue</li>
-              <li><code>Y</code> ┃ Yellow</li>
-              <li><code>W</code> ┃ White</li>
-              <li><code>O</code> ┃ Orange</li>
-              <li><code>X</code> ┃ Gray</li>
-              <li><code>T</code> ┃ Transparent</li>
-              <li><code>K</code> ┃ Black</li>
-            </ul>
-          </li>
-        </ul>
-      </details>
-      <div id="output"></div>
-    </main>
-    <script>
-      async function getData() {
-        try {
-          const settings = document
-            .getElementById("settings")
-            .value.trim()
-            .replace(/^\/+/, "");
-          const image = new Image();
-          image.alt = "Rubik's Cube render";
-          image.src = `https://rubik-render.s125371.xyz.ci/v1/${settings}`;
-          image.onerror = () => {
-            document.getElementById("output").textContent =
-              "Could not load the render. Check the settings.";
-          };
-          document.getElementById("output").replaceChildren(image);
-        } catch (error) {
-          document.getElementById("output").textContent =
-            "Error: " + error.message;
-        }
-      }
-    </script>
-    <footer>
-      <div id="footer-placeholder"></div>
-    </footer>
-    <script>
-      const placeholder = document.getElementById("nav-placeholder");
-      const navUrl = `${window.siteBase}nav.html`;
+		<main class="container">
+			<h1>Rubik Render</h1>
+			<fieldset role="group">
+				<input
+					type="text"
+					value="https://s125371.xyz.ci/v1/"
+					readonly
+					aria-label="Base URL"
+				/>
+				<input
+					type="text"
+					id="settings"
+					name="settings"
+					placeholder="Enter url"
+				/>
+				<button onclick="getData()">Submit</button>
+			</fieldset>
+			<details style="width: fit-content; text-align: left" dir="ltr">
+				<summary>Open Instructions</summary>
+				<ul dir="ltr">
+					<li>
+						<p>
+							Strucure:
+							<code>{puzzle}/{view}/{size}/{colors}</code> <br />
+						</p>
+						<h2>Puzzle</h2>
+						<h3>Description:</h3>
+						<p>Type of the puzzle, cube or skweb</p>
+						<h3>Parameters</h3>
+						<ol>
+							<li>cube</li>
+							<li>skewb</li>
+						</ol>
+						<p>
+							<em
+								><strong>Notes: </strong>For cube, sizes can range from 1x1x1 to
+								64x64x64, but for skewb, the size is just 1.</em
+							>
+						</p>
+						<h2>View</h2>
+						<h3>Description:</h3>
+						<p>The view of the puzzle, unfolded, isometric, or flat.</p>
+						<h3>Parameters</h3>
+						<ol>
+							<li>unfolded(2D Net View)</li>
+							<li>isometric(3D view)</li>
+							<li>flat(Topdown view)</li>
+						</ol>
+						<h2>Size</h2>
+						<h3>Description:</h3>
+						<p>The size of the puzzle</p>
+						<h3>Parameters</h3>
+						<h4>Isometric/Unfolded</h4>
+						<p>
+							Cube or Cuboid dimentions in the format
+							<code>{length}x{width}x{height}</code>
+						</p>
+						<h4>Flat</h4>
+						<p>
+							Cube or Cuboid dimentions in the format
+							<code>{length}x{width}</code>, as we only have the top face and
+							adjacent sides of the cube
+						</p>
+						<h2>Colors</h2>
+						<p>
+							<em
+								><strong>Notes: </strong>base is the color between the
+								pieces</em
+							>
+						</p>
+						<p>
+							For Isometric, provide in the order
+							<code>{left}-{up}-{right}-{base}</code>
+						</p>
+						<p>
+							For Flat, provide in the order
+							<code>{front}-{left}-{up}-{right}-{down}-{base}</code>
+						</p>
+						<p>
+							For Unfolded, provide in the order
+							<code>{front}-{left}-{up}-{right}-{down}-{back}-{base}</code>
+						</p>
+						<h4>Color Notation</h4>
+						<p>Each color corresponds to a color</p>
+						<p>
+							A hyphen is used to seperate different faces. ex:
+							<code>{leftside}-{rightside}</code>
+						</p>
+						<p>
+							If a single letter is specified, then the whole face will be that
+							color
+						</p>
+						<p>
+							If more than one color is specified, like <code>RGBY</code>, then
+							the face will be filled sequentially from left to right, top to
+							bottom. If the are fewer elements than pieces on that side, all
+							remaining elements will be filled with the default color
+						</p>
+						<p>
+							If no colors are defined, like in <code>--</code>, then all
+							elements on that side will be the default color
+						</p>
+						<ul>
+							<li>Black: Default base color</li>
+							<li>Gray: Default sides color</li>
+							<li>Transparent:Default sides color(In Flat view only)</li>
+						</ul>
+						<h4>Color Mapping</h4>
+						<ul>
+							<li><code>R</code> ┃ Red</li>
+							<li><code>G</code> ┃ Green</li>
+							<li><code>B</code> ┃ Blue</li>
+							<li><code>Y</code> ┃ Yellow</li>
+							<li><code>W</code> ┃ White</li>
+							<li><code>O</code> ┃ Orange</li>
+							<li><code>X</code> ┃ Gray</li>
+							<li><code>T</code> ┃ Transparent</li>
+							<li><code>K</code> ┃ Black</li>
+						</ul>
+					</li>
+				</ul>
+			</details>
+			<div id="output"></div>
+		</main>
+		<script>
+			async function getData() {
+				try {
+					const settings = document
+						.getElementById("settings")
+						.value.trim()
+						.replace(/^\/+/, "");
+					const image = new Image();
+					image.alt = "Rubik's Cube render";
+					image.src = `https://rubik-render.s125371.xyz.ci/v1/${settings}`;
+					image.onerror = () => {
+						document.getElementById("output").textContent =
+							"Could not load the render. Check the settings.";
+					};
+					document.getElementById("output").replaceChildren(image);
+				} catch (error) {
+					document.getElementById("output").textContent =
+						"Error: " + error.message;
+				}
+			}
+		</script>
+		<footer>
+			<div id="footer-placeholder"></div>
+		</footer>
+		<script>
+			const placeholder = document.getElementById("nav-placeholder");
+			const navUrl = `${window.siteBase}nav.html`;
 
-      fetch(navUrl)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`${response.status}: ${response.url}`);
-          }
-          return response.text();
-        })
-        .then((html) => {
-          placeholder.innerHTML = html;
+			fetch(navUrl)
+				.then((response) => {
+					if (!response.ok) {
+						throw new Error(`${response.status}: ${response.url}`);
+					}
+					return response.text();
+				})
+				.then((html) => {
+					placeholder.innerHTML = html;
 
-          placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
-            link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
-          });
-        })
-        .catch((error) => {
-          placeholder.textContent = `Navigation failed: ${error.message}`;
-        });
+					placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+						link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
+					});
+				})
+				.catch((error) => {
+					placeholder.textContent = `Navigation failed: ${error.message}`;
+				});
 
-      fetch(`${window.siteBase}footer.html`)
-        .then((response) => response.text())
-        .then((html) => {
-          document.getElementById("footer-placeholder").innerHTML = html;
-        })
-        .catch((error) => console.error("Failed to load footer:", error));
-    </script>
-  </body>
+			fetch(`${window.siteBase}footer.html`)
+				.then((response) => response.text())
+				.then((html) => {
+					document.getElementById("footer-placeholder").innerHTML = html;
+				})
+				.catch((error) => console.error("Failed to load footer:", error));
+		</script>
+	</body>
 </html>

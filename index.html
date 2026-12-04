@@ -1,72 +1,72 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-    />
-    <script>
-      window.siteBase =
-        location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+		/>
+		<script>
+			window.siteBase =
+				location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
 
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = `${window.siteBase}site.css`;
-      document.head.append(css);
-    </script>
-    <title>Personal Website</title>
-    <style>
-      .container {
-        max-width: 800px;
-      }
-    </style>
-  </head>
+			const css = document.createElement("link");
+			css.rel = "stylesheet";
+			css.href = `${window.siteBase}site.css`;
+			document.head.append(css);
+		</script>
+		<title>Personal Website</title>
+		<style>
+			.container {
+				max-width: 800px;
+			}
+		</style>
+	</head>
 
-  <body>
-    <div id="nav-placeholder"></div>
+	<body>
+		<div id="nav-placeholder"></div>
 
-    <main class="container">
-      <p>Hello, World!</p>
-      <p>Welcome to my website.</p>
-      <p>Feel free to explore my projects and utilities.</p>
-      <p>My name is George, and I'm a high school student</p>
-    </main>
+		<main class="container">
+			<p>Hello, World!</p>
+			<p>Welcome to my website.</p>
+			<p>Feel free to explore my projects and utilities.</p>
+			<p>My name is George, and I'm a high school student</p>
+		</main>
 
-    <footer>
-      <div id="footer-placeholder"></div>
-    </footer>
+		<footer>
+			<div id="footer-placeholder"></div>
+		</footer>
 
-    <script>
-      const placeholder = document.getElementById("nav-placeholder");
-      const navUrl = `${window.siteBase}nav.html`;
+		<script>
+			const placeholder = document.getElementById("nav-placeholder");
+			const navUrl = `${window.siteBase}nav.html`;
 
-      fetch(navUrl)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`${response.status}: ${response.url}`);
-          }
-          return response.text();
-        })
-        .then((html) => {
-          placeholder.innerHTML = html;
+			fetch(navUrl)
+				.then((response) => {
+					if (!response.ok) {
+						throw new Error(`${response.status}: ${response.url}`);
+					}
+					return response.text();
+				})
+				.then((html) => {
+					placeholder.innerHTML = html;
 
-          placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
-            link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
-          });
-        })
-        .catch((error) => {
-          placeholder.textContent = `Navigation failed: ${error.message}`;
-        });
+					placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+						link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
+					});
+				})
+				.catch((error) => {
+					placeholder.textContent = `Navigation failed: ${error.message}`;
+				});
 
-      fetch(`${window.siteBase}footer.html`)
-        .then((response) => response.text())
-        .then((html) => {
-          document.getElementById("footer-placeholder").innerHTML = html;
-        })
-        .catch((error) => console.error("Failed to load footer:", error));
-    </script>
-  </body>
+			fetch(`${window.siteBase}footer.html`)
+				.then((response) => response.text())
+				.then((html) => {
+					document.getElementById("footer-placeholder").innerHTML = html;
+				})
+				.catch((error) => console.error("Failed to load footer:", error));
+		</script>
+	</body>
 </html>

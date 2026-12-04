@@ -1,72 +1,72 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-    />
-    <script>
-      window.siteBase =
-        location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+		/>
+		<script>
+			window.siteBase =
+				location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
 
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = `${window.siteBase}site.css`;
-      document.head.append(css);
-    </script>
+			const css = document.createElement("link");
+			css.rel = "stylesheet";
+			css.href = `${window.siteBase}site.css`;
+			document.head.append(css);
+		</script>
 
-    <title>About Me</title>
-  </head>
+		<title>About Me</title>
+	</head>
 
-  <body>
-    <div id="nav-placeholder"></div>
+	<body>
+		<div id="nav-placeholder"></div>
 
-    <div id="nav-placeholder"></div>
+		<div id="nav-placeholder"></div>
 
-    <main class="container">
-      <h1>About Me</h1>
-      <p>
-        Hello, my name is George. I am a high school student who is interested
-        in programming and game development. I have been learning programming
-        for a few years now and have created several small projects, including
-        games and web applications. I enjoy learning and improving my skills in
-        programming.
-      </p>
-    </main>
-    <footer>
-      <div id="footer-placeholder"></div>
-    </footer>
-    <script>
-      const placeholder = document.getElementById("nav-placeholder");
-      const navUrl = `${window.siteBase}nav.html`;
+		<main class="container">
+			<h1>About Me</h1>
+			<p>
+				Hello, my name is George. I am a high school student who is interested
+				in programming and game development. I have been learning programming
+				for a few years now and have created several small projects, including
+				games and web applications. I enjoy learning and improving my skills in
+				programming.
+			</p>
+		</main>
+		<footer>
+			<div id="footer-placeholder"></div>
+		</footer>
+		<script>
+			const placeholder = document.getElementById("nav-placeholder");
+			const navUrl = `${window.siteBase}nav.html`;
 
-      fetch(navUrl)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`${response.status}: ${response.url}`);
-          }
-          return response.text();
-        })
-        .then((html) => {
-          placeholder.innerHTML = html;
+			fetch(navUrl)
+				.then((response) => {
+					if (!response.ok) {
+						throw new Error(`${response.status}: ${response.url}`);
+					}
+					return response.text();
+				})
+				.then((html) => {
+					placeholder.innerHTML = html;
 
-          placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
-            link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
-          });
-        })
-        .catch((error) => {
-          placeholder.textContent = `Navigation failed: ${error.message}`;
-        });
+					placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+						link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
+					});
+				})
+				.catch((error) => {
+					placeholder.textContent = `Navigation failed: ${error.message}`;
+				});
 
-      fetch(`${window.siteBase}footer.html`)
-        .then((response) => response.text())
-        .then((html) => {
-          document.getElementById("footer-placeholder").innerHTML = html;
-        })
-        .catch((error) => console.error("Failed to load footer:", error));
-    </script>
-  </body>
+			fetch(`${window.siteBase}footer.html`)
+				.then((response) => response.text())
+				.then((html) => {
+					document.getElementById("footer-placeholder").innerHTML = html;
+				})
+				.catch((error) => console.error("Failed to load footer:", error));
+		</script>
+	</body>
 </html>
