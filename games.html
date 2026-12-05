@@ -48,7 +48,7 @@
 				<a target="_blank" href="https://github.com/George-LJH/PygameIntroductionWithPyScript">Blnk(Github
 					Repo)</a>
 				<a target="_blank" href="games/blnk.html">Play Game</a>
-				<details style="width: fit-content" name="games">
+				<details style="width: fit-content" name="games" id="blnk-details">
 					<summary>Click to view game images & info</summary>
 					<img src="files/blnk/titleScreen.png" alt="Blnk Title Screen" width="600" height="400" />
 					<img src="files/blnk/gamePlay.png" alt="Blnk Gameplay" width="600" height="400" />
@@ -59,7 +59,7 @@
 			<li>
 				<a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Space Invaders(Github Repo)</a>
 				<a target="_blank" href="games/space-invaders.html">Play Game</a>
-				<details style="width: fit-content" name="games">
+				<details style="width: fit-content" name="games" id="space-invaders-details">
 					<summary>Click to view game images & info</summary>
 					<img src="files/spaceInvaders/titleScreen.png" alt="Space Invaders Title Screen" width="600"
 						height="400" />
@@ -72,7 +72,7 @@
 			<li>
 				<a target="_blank" href="https://github.com/George-LJH/TerraWeek2">Pong(Github Repo)</a>
 				<a target="_blank" href="games/pong.html">Play Game</a>
-				<details style="width: fit-content" name="games">
+				<details style="width: fit-content" name="games" id="pong-details">
 					<summary>Click to view game images & info</summary>
 					<img src="files/pong/titleScreen.png" alt="Pong Title Screen" width="600" height="400" />
 					<img src="files/pong/gamePlay.png" alt="Pong Gameplay" width="600" height="400" />
@@ -118,6 +118,17 @@
 				document.getElementById("footer-placeholder").innerHTML = html;
 			})
 			.catch((error) => console.error("Failed to load footer:", error));
+		function openDetailsFromHash() {
+			const id = decodeURIComponent(window.location.hash.slice(1));
+			const target = document.getElementById(id);
+
+			if (target instanceof HTMLDetailsElement) {
+				target.open = true;
+			}
+		}
+
+		openDetailsFromHash();
+		window.addEventListener("hashchange", openDetailsFromHash);
 	</script>
 </body>
 
