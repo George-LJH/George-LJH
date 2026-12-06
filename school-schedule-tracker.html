@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Stlite Demo - Source Attribute</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.js"></script>
+    <style>
+        #controlsOverlay {
+            position: fixed;
+            inset: auto 1rem 1rem auto;
+            margin: 0;
+            padding: 0;
+            overflow: visible;
+            border: 0;
+            color: white;
+            background: transparent;
+        }
+
+        #controlsPanel {
+            position: absolute;
+            bottom: 3rem;
+            right: 0;
+            width: min(16rem, calc(100vw - 2rem));
+            box-sizing: border-box;
+            padding: 1rem;
+            color: white;
+            background: rgb(0 0 0 / 85%);
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="controlsOverlay" popover="manual">
+        <button id="controlsToggle" type="button" aria-expanded="false" aria-controls="controlsPanel">
+            Notes
+        </button>
+        <div id="controlsPanel" hidden>
+            <strong>Notes</strong>
+            <p>Localstorage is not working for some reason, you cannot delete the localStorage items.</p>
+            <a href="https://github.com/George-LJH/School-Schedule-Tracker" target="_blank" rel="noopener noreferrer">The GitHub repository</a>
+        </div>
+    </div>
+
+    <streamlit-app src="https://raw.githubusercontent.com/George-LJH/School-Schedule-Tracker/refs/heads/master/app.py">
+        <app-requirements>
+            streamlit_local_storage
+        </app-requirements>
+    </streamlit-app>
+    <script>
+        const toggle = document.getElementById("controlsToggle");
+        const panel = document.getElementById("controlsPanel");
+        document.getElementById("controlsOverlay").showPopover();
+        toggle.addEventListener("click", () => {
+            panel.hidden = !panel.hidden;
+            toggle.setAttribute("aria-expanded", String(!panel.hidden));
+        });
+    </script>
+</body>
+
+</html>
