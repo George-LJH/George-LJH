@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <script>
+        window.siteBase = location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem("pico-theme") || "auto";
+        const applyTheme = (theme) => {
+            const effectiveTheme = theme === "auto"
+                ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+                : theme;
+
+            html.setAttribute("data-theme", effectiveTheme);
+
+            const logo = document.getElementById("picoLogo");
+            if (logo) {
+                logo.src = effectiveTheme === "dark"
+                    ? "https://picocss.com/build/_assets/pico-logo-dark-XCR6IJWC.svg"
+                    : "https://picocss.com/build/_assets/pico-logo-light-OKNA7EES.svg";
+            }
+        };
+        applyTheme(savedTheme);
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = window.siteBase + "site.css";
+        document.head.append(css);
+        document.addEventListener("DOMContentLoaded", () => applyTheme(savedTheme), { once: true });
+    </script>
+
+    <title>About This Website</title>
+</head>
+
+<body>
+    <div id="nav-placeholder"></div>
+    <main class="container">
+        <h1>About This Website</h1>
+        <section>
+            <h2>Purpose</h2>
+            <p>This website show my projects and acts as my portfolio. This is my first portfolio so I'm determined to
+                make it good.</p>
+        </section>
+        <section>
+            <h2>Built with</h2>
+            <section></section>
+            <h3>Main Website</h3>
+            <p>
+                <a href="https://picocss.com/">
+                    <img src="https://picocss.com/build/_assets/pico-logo-dark-XCR6IJWC.svg" alt="Pico CSS Logo"
+                        id="picoLogo" width=75 class="inline-icon" /></a>
+            </p>
+            <p>Html</p>
+            <p>Javascript</p>
+        </section>
+        <section>
+            <h3>On the games</h3>
+            <p><a href="https://pyscript.net/">Pyscript</a></p>
+            <p><a href="https://pyga.me/">Pygame-CE</a></p>
+        </section>
+        <section>
+            <h3>On School-Schedule-Tracker</h3>
+            <p><a href="https://stlite.net/">Stlite</a></p>
+        </section>
+
+        </section>
+    </main>
+    <footer>
+        <div id="footer-placeholder"></div>
+    </footer>
+    <script>
+        const navPlaceholder = document.getElementById("nav-placeholder");
+        fetch(window.siteBase + "nav.html")
+            .then((response) => {
+                if (!response.ok) throw new Error(response.status + ": " + response.url);
+                return response.text();
+            })
+            .then((navHtml) => {
+                navPlaceholder.innerHTML = navHtml;
+                const select = navPlaceholder.querySelector("#theme-select");
+                if (!select) throw new Error("Theme selector was not found in navigation.");
+                select.value = savedTheme;
+                select.addEventListener("change", (event) => {
+                    const theme = event.target.value;
+                    localStorage.setItem("pico-theme", theme);
+                    applyTheme(theme);
+                });
+                navPlaceholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+                    link.href = window.siteBase + link.getAttribute("href").slice(1);
+                });
+            })
+            .catch((error) => {
+                navPlaceholder.textContent = "Navigation failed: " + error.message;
+            });
+        const footerPlaceholder = document.getElementById("footer-placeholder");
+        fetch(window.siteBase + "footer.html")
+            .then((response) => {
+                if (!response.ok) throw new Error(response.status + ": " + response.url);
+                return response.text();
+            })
+            .then((footerHtml) => {
+                footerPlaceholder.innerHTML = footerHtml;
+            })
+            .catch((error) => {
+                footerPlaceholder.textContent = "Footer failed: " + error.message;
+            });
+    </script>
+</body>
+
+</html>
