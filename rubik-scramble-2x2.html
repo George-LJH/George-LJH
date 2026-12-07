@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <script>
+        window.siteBase = location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem("pico-theme") || "auto";
+        const applyTheme = (theme) => {
+            if (theme === "auto") {
+                const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                html.setAttribute("data-theme", systemDark ? "dark" : "light");
+            } else {
+                html.setAttribute("data-theme", theme);
+            }
+        };
+        applyTheme(savedTheme);
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = window.siteBase + "site.css";
+        document.head.append(css);
+    </script>
+    <title>Rubik's Cube 2x2 Generator</title>
+</head>
+
+<body>
+    <div id="nav-placeholder"></div>
+    <main class="container" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+        <h1>Rubik's Cube 2x2 Generator</h1>
+
+
+        <form id="scrambleForm">
+            <input id="length" type="number" min="1" step="1" required
+                style="max-width: 400px; margin-top: 1rem; font-size: 1.2rem; text-align: center;"
+                placeholder="Scramble Length..." />
+            <button type="submit">Generate Scramble</button>
+        </form>
+        <div id="scramble" style="margin-top: 1rem; font-size: 1.5rem;"></div>
+    </main>
+
+    <footer>
+        <div id="footer-placeholder"></div>
+    </footer>
+    <script>
+        document.getElementById("scrambleForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+            generateScramble();
+        });
+        function generateScramble() {
+            const length = Number(document.getElementById("length").value);
+
+            if (!Number.isInteger(length) || length < 1) {
+                alert("Please enter a valid scramble length.");
+                return;
+            }
+
+            const faces = ["U", "D", "L", "R", "F", "B"];
+            const modifiers = ["", "'", "2"];
+            const scramble = [];
+            let lastFace = "";
+
+            while (scramble.length < length) {
+                const face = faces[Math.floor(Math.random() * faces.length)];
+
+                if (face !== lastFace) {
+                    const modifier = modifiers[Math.floor(Math.random() * modifiers.length)];
+                    scramble.push(`${face}${modifier}`);
+                    lastFace = face;
+                }
+            }
+            document.getElementById("scramble").textContent = scramble.join(" ");
+        }
+    </script>
+    <script>
+        const navPlaceholder = document.getElementById("nav-placeholder");
+        fetch(window.siteBase + "nav.html")
+            .then((response) => {
+                if (!response.ok) throw new Error(response.status + ": " + response.url);
+                return response.text();
+            })
+            .then((navHtml) => {
+                navPlaceholder.innerHTML = navHtml;
+                const select = navPlaceholder.querySelector("#theme-select");
+                if (!select) throw new Error("Theme selector was not found in navigation.");
+                select.value = savedTheme;
+                select.addEventListener("change", (event) => {
+                    const theme = event.target.value;
+                    localStorage.setItem("pico-theme", theme);
+                    applyTheme(theme);
+                });
+                navPlaceholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+                    link.href = window.siteBase + link.getAttribute("href").slice(1);
+                });
+            })
+            .catch((error) => {
+                navPlaceholder.textContent = "Navigation failed: " + error.message;
+            });
+        const footerPlaceholder = document.getElementById("footer-placeholder");
+        fetch(window.siteBase + "footer.html")
+            .then((response) => {
+                if (!response.ok) throw new Error(response.status + ": " + response.url);
+                return response.text();
+            })
+            .then((footerHtml) => {
+                footerPlaceholder.innerHTML = footerHtml;
+            })
+            .catch((error) => {
+                footerPlaceholder.textContent = "Footer failed: " + error.message;
+            });
+    </script>
+</body>
+
+</html>
