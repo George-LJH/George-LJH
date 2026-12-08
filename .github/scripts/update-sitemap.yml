@@ -1,0 +1,33 @@
+name: Update Sitemap
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - 'sitemap.xml' # Prevents infinite workflow loops
+
+permissions:
+  contents: write
+
+jobs:
+  generate-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Generate sitemap.xml
+        run: python .github/scripts/generateSitemap.py
+
+      - name: Commit and push sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add sitemap.xml
+          git diff --staged --quiet || git commit -m "chore: update sitemap.xml"
+          git push
