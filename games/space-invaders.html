@@ -4,7 +4,29 @@
 		<title>Space Invaders</title>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1.0" />
-		<link rel="stylesheet" href="/site.css" />
+		<script>
+			window.siteBase =
+				location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
+
+			const html = document.documentElement;
+			const savedTheme = localStorage.getItem("pico-theme") || "auto";
+			const applyTheme = (theme) => {
+				if (theme === "auto") {
+					const systemDark = window.matchMedia(
+						"(prefers-color-scheme: dark)",
+					).matches;
+					html.setAttribute("data-theme", systemDark ? "dark" : "light");
+				} else {
+					html.setAttribute("data-theme", theme);
+				}
+			};
+			applyTheme(savedTheme);
+
+			const css = document.createElement("link");
+			css.rel = "stylesheet";
+			css.href = `${window.siteBase}site.css`;
+			document.head.append(css);
+		</script>
 		<link
 			rel="stylesheet"
 			href="https://pyscript.net/releases/2026.3.1/core.css"
@@ -23,24 +45,37 @@
 			}
 
 			body {
+				height: 100vh;
 				min-height: 100vh;
 				display: grid;
-				place-items: center;
+				grid-template-rows: auto minmax(0, 1fr);
 				overflow: hidden;
 				background: #111;
 			}
 
+			#nav-placeholder {
+				background: var(--pico-background-color);
+			}
+
+			#game-stage {
+				position: relative;
+				display: grid;
+				place-items: center;
+				min-width: 0;
+				min-height: 0;
+			}
+
 			#canvas {
 				display: block;
-				max-width: 100vw;
-				max-height: 100vh;
+				max-width: 100%;
+				max-height: 100%;
 				width: auto;
 				height: auto;
 				image-rendering: pixelated;
 			}
 			#controlsToggle,
 			#controlsPanel {
-				position: fixed;
+				position: absolute;
 				right: 1rem;
 				z-index: 1;
 			}
@@ -59,27 +94,62 @@
 	</head>
 
 	<body>
-		<button
-			id="controlsToggle"
-			type="button"
-			aria-expanded="false"
-			aria-controls="controls"
-		>
-			Controls
-		</button>
-		<div id="controlsPanel" hidden>
-			<strong>Controls</strong>
-			<p>Z: Insert Coin</p>
-			<p>X: Start Game</p>
-			<p>Left/Right: Move</p>
-			<p>Space: Shoot</p>
+		<div id="nav-placeholder"></div>
+		<div id="game-stage">
+			<button
+				id="controlsToggle"
+				type="button"
+				aria-expanded="false"
+				aria-controls="controls"
+			>
+				Controls
+			</button>
+			<div id="controlsPanel" hidden>
+				<strong>Controls</strong>
+				<p>Z: Insert Coin</p>
+				<p>X: Start Game</p>
+				<p>Left/Right: Move</p>
+				<p>Space: Shoot</p>
+			</div>
+			<canvas id="canvas"> </canvas>
 		</div>
-		<canvas id="canvas"> </canvas>
 		<script
 			type="py-game"
 			src="https://cdn.jsdelivr.net/gh/George-LJH/TerraWeek2@HEAD/spaceInvaders.py"
 			config="https://raw.githubusercontent.com/George-LJH/TerraWeek2/refs/heads/main/spaceInvaders.toml"
 		></script>
+		<script>
+			const placeholder = document.getElementById("nav-placeholder");
+
+			fetch(`${window.siteBase}nav.html`)
+				.then((response) => {
+					if (!response.ok) {
+						throw new Error(`${response.status}: ${response.url}`);
+					}
+					return response.text();
+				})
+				.then((navHtml) => {
+					placeholder.innerHTML = navHtml;
+
+					const select = placeholder.querySelector("#theme-select");
+					if (!select) {
+						throw new Error("Theme selector was not found in navigation.");
+					}
+					select.value = savedTheme;
+					select.addEventListener("change", (event) => {
+						const theme = event.target.value;
+						localStorage.setItem("pico-theme", theme);
+						applyTheme(theme);
+					});
+
+					placeholder.querySelectorAll('a[href^="/"]').forEach((link) => {
+						link.href = `${window.siteBase}${link.getAttribute("href").slice(1)}`;
+					});
+				})
+				.catch((error) => {
+					placeholder.textContent = `Navigation failed: ${error.message}`;
+				});
+		</script>
 		<script>
 			const toggle = document.getElementById("controlsToggle");
 			const panel = document.getElementById("controlsPanel");
