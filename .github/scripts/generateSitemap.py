@@ -1,6 +1,6 @@
 import os
 
-base_url = "https://github.io"  # Update with your actual URL
+base_url = "https://s125371.xyz.ci"  # Update with your actual URL
 urls = []
 
 for root, _, files in os.walk("."):
