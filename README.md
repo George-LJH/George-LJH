@@ -1,5 +1,5 @@
 <h2>About this website</h2>
-This is my personal website I built with PicoCss, Html, and Javascript. It features my recent projects, and also includes some tools(made by other people).
+This is my personal website I built with PicoCss, Html, and Javascript. It features my recent projects, and also includes some tools(made by other people). You can contact me via email on my website.
 <h2>Why?</h2>
 <p>I made it because I have always wanted a personal website and now that I have a chance to, I did! I have wanted one since I was in 6th grade, when I first coded.</p>
 <h2>How to see it?</h2>
