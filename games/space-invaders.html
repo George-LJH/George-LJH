@@ -4,6 +4,10 @@
 		<title>Space Invaders</title>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+		/>
 		<script>
 			window.siteBase =
 				location.pathname.match(/^\/proxy\/[^/]+\//)?.[0] ?? "/";
@@ -60,12 +64,15 @@
 			#game-stage {
 				position: relative;
 				display: grid;
-				place-items: center;
+				grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 				min-width: 0;
 				min-height: 0;
+				overflow: hidden;
 			}
 
 			#canvas {
+				justify-self: center;
+				align-self: center;
 				display: block;
 				max-width: 100%;
 				max-height: 100%;
