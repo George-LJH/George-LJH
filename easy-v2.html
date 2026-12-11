@@ -41,6 +41,24 @@
             width: 100%;
         }
 
+        #syntax-reference {
+            margin-top: 1rem;
+        }
+
+        #syntax-reference dl {
+            display: grid;
+            gap: 0.5rem 1rem;
+            grid-template-columns: max-content 1fr;
+        }
+
+        #syntax-reference dt {
+            font-family: ui-monospace, monospace;
+        }
+
+        #syntax-reference dd {
+            margin: 0;
+        }
+
         #terminal {
             background: #030712;
             border: 1px solid #374151;
@@ -94,6 +112,88 @@
         <textarea id="editor" spellcheck="false" autocomplete="off">show "What is your name?"
 let name input
 show add "Hello, " name</textarea>
+
+        <details id="syntax-reference">
+            <summary>Easy Lang v2 syntax reference</summary>
+            <dl>
+                <dt><code>and</code></dt>
+                <dd>AND operator — <code>and &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>or</code></dt>
+                <dd>OR operator — <code>or &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>not</code></dt>
+                <dd>NOT operator — <code>not &lt;expression&gt;</code></dd>
+                <dt><code>if</code></dt>
+                <dd>If statement — <code>if &lt;condition&gt; ... endIf</code></dd>
+                <dt><code>while</code></dt>
+                <dd>While loop — <code>while &lt;condition&gt; ... endWhile</code></dd>
+                <dt><code>show</code></dt>
+                <dd>Show text on screen — <code>show &lt;expression&gt;</code></dd>
+                <dt><code>let</code></dt>
+                <dd>Assign variable — <code>let &lt;variable&gt; &lt;expression&gt;</code></dd>
+                <dt><code>add</code></dt>
+                <dd>Addition — <code>add &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>subtract</code></dt>
+                <dd>Subtraction — <code>subtract &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>multiply</code></dt>
+                <dd>Multiplication — <code>multiply &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>divide</code></dt>
+                <dd>Division — <code>divide &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>eq</code></dt>
+                <dd>Equality check — <code>eq &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>gt</code></dt>
+                <dd>Greater than check — <code>gt &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>lt</code></dt>
+                <dd>Less than check — <code>lt &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>gte</code></dt>
+                <dd>Greater than or equal check — <code>gte &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>lte</code></dt>
+                <dd>Less than or equal check — <code>lte &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>ne</code></dt>
+                <dd>Not equal check — <code>ne &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>randint</code></dt>
+                <dd>Random integer generation — <code>randint &lt;min&gt; &lt;max&gt;</code></dd>
+                <dt><code>randfloat</code></dt>
+                <dd>Random float generation — <code>randfloat &lt;min&gt; &lt;max&gt;</code></dd>
+                <dt><code>true</code></dt>
+                <dd>Boolean true value</dd>
+                <dt><code>false</code></dt>
+                <dd>Boolean false value</dd>
+                <dt><code>input</code></dt>
+                <dd>Get user input — <code>input</code></dd>
+                <dt><code>clear</code></dt>
+                <dd>Clear the console — <code>clear</code></dd>
+                <dt><code>exit</code></dt>
+                <dd>Exit the program — <code>exit</code></dd>
+                <dt><code>str</code></dt>
+                <dd>Convert to string — <code>str &lt;expression&gt;</code></dd>
+                <dt><code>int</code></dt>
+                <dd>Convert to integer — <code>int &lt;expression&gt;</code></dd>
+                <dt><code>abs</code></dt>
+                <dd>Absolute value — <code>abs &lt;expression&gt;</code></dd>
+                <dt><code>mod</code></dt>
+                <dd>Modulo operation — <code>mod &lt;expression1&gt; &lt;expression2&gt;</code></dd>
+                <dt><code>uppercase</code></dt>
+                <dd>Convert string to uppercase — <code>uppercase &lt;expression&gt;</code></dd>
+                <dt><code>lowercase</code></dt>
+                <dd>Convert string to lowercase — <code>lowercase &lt;expression&gt;</code></dd>
+                <dt><code>len</code></dt>
+                <dd>Get length of string — <code>len &lt;expression&gt;</code></dd>
+                <dt><code>neg</code></dt>
+                <dd>Negate a number — <code>neg &lt;expression&gt;</code></dd>
+                <dt><code>isEven</code></dt>
+                <dd>Check if number is even — <code>isEven &lt;expression&gt;</code></dd>
+                <dt><code>isOdd</code></dt>
+                <dd>Check if number is odd — <code>isOdd &lt;expression&gt;</code></dd>
+                <dt><code>getChar</code></dt>
+                <dd>Get character at index — <code>getChar &lt;string&gt; &lt;index&gt;</code></dd>
+                <dt><code>substring</code></dt>
+                <dd>Get substring — <code>substring &lt;string&gt; &lt;start&gt; &lt;end&gt;</code></dd>
+                <dt><code>isDigit</code></dt>
+                <dd>Check if string is a digit — <code>isDigit &lt;string&gt;</code></dd>
+                <dt><code>isString</code></dt>
+                <dd>Check if value is a string — <code>isString &lt;value&gt;</code></dd>
+            </dl>
+        </details>
 
         <h2>Terminal</h2>
         <section id="terminal" aria-label="Easy Lang terminal">
